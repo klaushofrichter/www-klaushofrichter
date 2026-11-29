@@ -11,6 +11,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # GitHub's 6-hour default otherwise; 10 is the floor (longest recent run 0.5min, 2026-11-29)
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -134,6 +136,8 @@ jobs:
 
   codeql:
     runs-on: ubuntu-latest
+    # GitHub's 6-hour default otherwise; 10 is the floor (longest recent run 1.2min, 2026-11-29)
+    timeout-minutes: 10
     permissions:
       contents: read
       security-events: write
