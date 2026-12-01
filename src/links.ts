@@ -106,6 +106,14 @@ export const links: Link[] = [
     cardColor: CARD_COLORS.ember,
   },
   {
+    id: 'beet-fig-salad',
+    title: 'Red Beet & Fig Salad',
+    url: 'https://www.klaushofrichter.net/beet-fig-salad/',
+    abstract: 'Marinated red beets, figs, goat cheese and feta on arugula: ingredients and recipe.',
+    gradient: 'linear-gradient(135deg, #5e1238, #3b6a20)',
+    cardColor: CARD_COLORS.ember,
+  },
+  {
     id: 'cams',
     title: 'Cams',
     url: 'https://cams.skylar.technology',
