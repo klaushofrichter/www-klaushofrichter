@@ -33,6 +33,7 @@ export function createApp(options: AppOptions = {}): Express {
   // /chili is sites/chili). /chili redirects to /chili/ so relative links work.
   app.use('/chili', express.static(path.join(__dirname, '..', 'sites', 'chili')));
   app.use('/chocolate-cake', express.static(path.join(__dirname, '..', 'sites', 'chocolate-cake')));
+  app.use('/beet-fig-salad', express.static(path.join(__dirname, '..', 'sites', 'beet-fig-salad')));
   app.use(publicRouter);
   app.use(createSurveyRouter(surveyDeps));
   app.use(createDashboardRouter(surveyDeps));

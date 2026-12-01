@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Beet &amp; Fig Salad</title>
+<meta name="description" content="Steamed red beets marinated in apple cider vinegar, honey and lemon, on lightly salted arugula with goat cheese, feta, figs, balsamic and a drizzle of honey. Serves 4.">
+<meta name="theme-color" content="#5e1238">
+<meta property="og:title" content="Red Beet &amp; Fig Salad">
+<meta property="og:description" content="Marinated red beets, figs, goat cheese and feta on arugula, with balsamic and a little honey. Best with beets marinated overnight.">
+<meta property="og:image" content="https://www.klaushofrichter.net/beet-fig-salad/img/beet-fig-salad.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+<link rel="preload" as="image" href="img/salad-640.webp" imagesrcset="img/salad-400.webp 400w, img/salad-640.webp 640w" imagesizes="(max-width: 520px) 84vw, 430px" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/dm-serif-display.woff2" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted fonts (OFL), subset with harfbuzz (subset-font) to the characters this
+     page uses: DM Serif Display (regular and italic) and Figtree 400-800. Adding new
+     text with new characters? Re-subset, or those characters fall back to a system font. */
+  @font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display.woff2) format("woff2")}
+  @font-face{font-family:"DM Serif Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-italic.woff2) format("woff2")}
+  @font-face{font-family:"Figtree";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
+  :root{
+    color-scheme: light;
+    /* cream matches the illustrations' paper (#fbeedc), so the pictures sit on it without edges */
+    --cream:#fbeedc; --paper:#fff8ef; --ink:#33112a; --muted:#68405a;
+    --beet:#9e1450; --beet-deep:#5e1238; --fig:#4f2363; --leaf:#3b6a20; --leaf-soft:#dcebc4;
+    --cheese:#fffdf7; --blush:#f8dbe6; --pink:#f6b8d2; --honey:#f2c46b;
+    --line:#ecd6bd; --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 "Figtree",system-ui,-apple-system,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--beet)}
+  .wrap{max-width:560px;margin:0 auto;background:var(--cream)}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+    padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));
+    background:rgba(94,18,56,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream)}
+  .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:14px;color:var(--cream);
+    padding:8px 12px;margin:-8px -12px;border-radius:999px}
+  .back:active{background:rgba(255,255,255,.12)}
+  .topbar .tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf-soft)}
+
+  /* hero: a beet-to-fig band, the plate overlapping the cream below it */
+  .hero{background:linear-gradient(170deg,var(--beet-deep) 0%,#4a1650 100%);color:var(--cream);text-align:center;padding:26px 16px 0;position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:36%;background:var(--cream)}
+  .eyebrow{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+    background:var(--leaf-soft);padding:4px 12px;border-radius:99px}
+  h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:.3em 0 0;line-height:1;font-size:clamp(42px,13vw,66px);letter-spacing:-.005em}
+  h1 .amp{font-style:italic;color:var(--pink)}
+  h1 .fig{color:var(--pink)}
+  .sub{margin:.5em auto 0;max-width:30ch;font-weight:600;font-size:15px;color:#f6dce6}
+  .plate{position:relative;z-index:1;margin:22px auto 0;width:min(84vw,430px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+    background:var(--cream);box-shadow:0 0 0 7px var(--paper),0 16px 34px rgba(51,17,42,.38)}
+  .plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+
+  /* quick facts */
+  .facts{list-style:none;margin:0;padding:24px 16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .facts li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;line-height:1.2}
+  .facts span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .facts b{display:block;margin-top:4px;font-size:15px}
+  .facts small{display:block;font-size:12.5px;color:var(--muted)}
+
+  /* sections */
+  section{padding:30px 16px}
+  h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:34px;line-height:1.05;color:var(--beet-deep);margin:0 0 6px;text-align:center}
+  h2 .leaf{display:inline-block;width:.42em;height:.42em;margin-left:.12em;background:var(--leaf);border-radius:0 70% 0 70%;vertical-align:.08em}
+  .lead{text-align:center;color:var(--muted);margin:0 auto 18px;max-width:36ch}
+
+  .pantry{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pantry li{text-align:center;font-size:13.5px;font-weight:700;line-height:1.2;color:var(--ink)}
+  .pantry img{width:100%;height:auto;aspect-ratio:1;margin-bottom:2px}
+
+  .group{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 6px;margin-top:12px}
+  .group h3{margin:0 0 6px;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;color:var(--fig);display:flex;align-items:center;gap:8px}
+  .group h3::before{content:"";width:11px;height:11px;border-radius:0 70% 0 70%;background:var(--leaf);flex:none}
+  .group.beets h3::before{border-radius:50%;background:var(--beet)}
+  .ing{list-style:none;margin:0;padding:0}
+  .ing li{display:grid;grid-template-columns:5.4em 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line);line-height:1.35}
+  .ing li:first-child{border-top:0}
+  .ing .amt{font-weight:800;color:var(--beet)}
+  .ing .g{color:var(--muted);white-space:nowrap}
+  .opt{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);
+    border:1.5px solid var(--leaf);border-radius:99px;padding:0 6px;vertical-align:1px}
+  .or{display:block;font-size:14.5px;color:var(--muted)}
+
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{position:relative;padding:0 0 18px 52px;line-height:1.45}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-3px;width:36px;height:36px;border-radius:0 50% 50% 50%;
+    background:var(--leaf);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{color:var(--beet-deep)}
+  .steps.beet li::before{background:var(--beet);border-radius:50%}
+  .check{display:block;margin-top:6px;background:var(--blush);border-radius:10px;padding:6px 10px;font-size:14.5px}
+  .check.green{background:var(--leaf-soft)}
+
+  .jar{width:min(72vw,300px);margin:0 auto 22px;border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 6px var(--paper),0 10px 22px rgba(51,17,42,.22)}
+  .jar img{width:100%;height:100%;object-fit:cover}
+
+  .tips{display:grid;gap:10px}
+  .tip{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .tip .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .tip:nth-child(even) .ico{background:var(--leaf-soft)}
+  .tip b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px}
+  .tip p{margin:2px 0 0;font-size:15px;color:var(--muted);line-height:1.4}
+
+  .rules{margin:4px 16px 0;background:linear-gradient(170deg,var(--beet-deep),#4a1650);color:var(--cream);border-radius:var(--radius);padding:20px 18px;text-align:center}
+  .rules span{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf-soft)}
+  .rules p{margin:8px 0 0;font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:22px;line-height:1.3}
+
+  footer{padding:28px 16px calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px}
+  footer .home{display:inline-block;margin-bottom:14px;padding:12px 20px;border-radius:99px;background:var(--beet-deep);color:var(--cream);text-decoration:none;font-weight:800;font-size:15px}
+  footer p{margin:4px 0}
+
+  @media (min-width:600px){
+    .wrap{box-shadow:0 0 0 1px var(--line)}
+    body{background:#f1dcc6}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="back" href="/" aria-label="Back to klaushofrichter.net">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      klaushofrichter.net
+    </a>
+    <span class="tag">Salad</span>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">Make-ahead beets · Serves 4</div>
+    <h1>Red Beet <span class="amp">&amp;</span> <span class="fig">Fig</span> Salad</h1>
+    <p class="sub">Marinated beets, figs, goat cheese and feta on peppery arugula</p>
+    <div class="plate">
+      <img src="img/salad-640.webp" srcset="img/salad-400.webp 400w, img/salad-640.webp 640w" sizes="(max-width: 520px) 84vw, 430px"
+        alt="Watercolor illustration of a plate of arugula topped with wedges of red beet, quartered figs, goat cheese, feta, walnuts and drizzles of balsamic and honey" width="640" height="640" fetchpriority="high">
+    </div>
+  </div>
+
+  <ul class="facts" aria-label="Recipe at a glance">
+    <li><span>Serves</span><b>4</b><small>as a starter or side</small></li>
+    <li><span>Prep</span><b>20 min</b></li>
+    <li><span>Steam</span><b>30–45 min</b><small>beets</small></li>
+    <li><span>Marinate</span><b>Overnight</b><small>at least 1 hour</small></li>
+    <li><span>Assemble</span><b>10 min</b><small>just before serving</small></li>
+    <li><span>Figs</span><b>Fresh</b><small>or dried, all year</small></li>
+  </ul>
+
+  <section id="ingredients">
+    <h2>Ingredients<span class="leaf" aria-hidden="true"></span></h2>
+    <p class="lead">Beets that soak overnight, everything else straight onto the plate.</p>
+    <ul class="pantry" aria-label="The main ingredients">
+      <li><img src="img/beets.webp" width="220" height="220" alt="" loading="lazy">Red beets</li>
+      <li><img src="img/arugula.webp" width="220" height="220" alt="" loading="lazy">Arugula</li>
+      <li><img src="img/goat-cheese.webp" width="220" height="220" alt="" loading="lazy">Goat cheese</li>
+      <li><img src="img/feta.webp" width="220" height="220" alt="" loading="lazy">Feta</li>
+      <li><img src="img/figs.webp" width="220" height="220" alt="" loading="lazy">Figs</li>
+      <li><img src="img/balsamic.webp" width="220" height="220" alt="" loading="lazy">Balsamic vinegar</li>
+      <li><img src="img/honey.webp" width="220" height="220" alt="" loading="lazy">Honey</li>
+      <li><img src="img/cider-vinegar.webp" width="220" height="220" alt="" loading="lazy">Cider vinegar &amp; lemon</li>
+      <li><img src="img/walnuts.webp" width="220" height="220" alt="" loading="lazy">Walnuts</li>
+    </ul>
+
+    <div class="group beets">
+      <h3>Beets &amp; marinade</h3>
+      <ul class="ing">
+        <li><span class="amt">4 medium</span><span>red beets <span class="g">(about 1½ lb / 700 g)</span></span></li>
+        <li><span class="amt">½ cup</span><span>apple cider vinegar <span class="g">(120 ml)</span></span></li>
+        <li><span class="amt">2 tbsp</span><span>fresh lemon juice <span class="g">(30 ml, about ½ lemon)</span></span></li>
+        <li><span class="amt">1 tbsp</span><span>honey <span class="g">(20 g)</span>, more to taste</span></li>
+        <li><span class="amt">¼ tsp</span><span>salt</span></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3>Salad</h3>
+      <ul class="ing">
+        <li><span class="amt">5 oz</span><span>arugula <span class="g">(140 g, about 5 loose cups)</span></span></li>
+        <li><span class="amt">1 pinch</span><span>flaky or fine salt</span></li>
+        <li><span class="amt">2 tbsp</span><span>extra-virgin olive oil <span class="g">(30 ml)</span></span></li>
+        <li><span class="amt">3 oz</span><span>soft goat cheese <span class="g">(85 g)</span></span></li>
+        <li><span class="amt">3 oz</span><span>feta <span class="g">(85 g)</span></span></li>
+        <li><span class="amt">6 fresh</span><span>figs <span class="g">(about 9 oz / 250 g)</span>
+          <span class="or">or 8 dried figs (about 4 oz / 110 g)</span></span></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3>To finish</h3>
+      <ul class="ing">
+        <li><span class="amt">2 tbsp</span><span>balsamic vinegar <span class="g">(30 ml)</span>
+          <span class="or">or 1 tbsp balsamic glaze</span></span></li>
+        <li><span class="amt">1–2 tsp</span><span>honey, for a slight drizzle</span></li>
+        <li><span class="amt">½ cup</span><span>walnuts, toasted <span class="g">(50 g)</span> <span class="opt">optional</span>
+          <span class="or">or 3 tbsp pumpkin or sunflower seeds</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="beets" style="padding-top:8px">
+    <h2>Beets, the day before<span class="leaf" aria-hidden="true"></span></h2>
+    <p class="lead">Steamed, peeled and soaked in cider vinegar, honey and lemon. Best overnight.</p>
+    <div class="jar"><img src="img/marinade.webp" width="480" height="480" alt="Watercolor illustration of a glass jar of sliced red beets in a pink marinade, with half a lemon and a small bowl of honey" loading="lazy"></div>
+    <ol class="steps beet">
+      <li><b>Trim.</b> Scrub the beets. Cut off the leaves, leaving about 1 inch (2–3 cm) of stem, and leave the root tail on, so they bleed less while they cook.</li>
+      <li><b>Steam.</b> Set the beets in a steamer basket over 1–2 inches of simmering water, cover, and steam for 30–45 minutes, depending on size. Top up the water if it runs low. <span class="check">Done when a knife slides into the thickest beet with almost no resistance.</span></li>
+      <li><b>Peel.</b> Let them cool for 10–15 minutes, until you can hold them. Rub the skins off with a paper towel or under cool running water, then cut off the stem and root.</li>
+      <li><b>Slice.</b> Cut into wedges or ¼-inch (6 mm) rounds.</li>
+      <li><b>Marinate.</b> Whisk the cider vinegar, lemon juice, honey and salt until the honey dissolves. Put the still-warm beets in a glass jar or bowl, pour the marinade over, cover, and refrigerate overnight. Turn them once or twice if the liquid doesn’t cover them. <span class="check">In a hurry? 1 hour works; overnight tastes better.</span></li>
+    </ol>
+  </section>
+
+  <section id="assemble" style="padding-top:8px">
+    <h2>Make the salad<span class="leaf" aria-hidden="true"></span></h2>
+    <p class="lead">Just before serving, so the arugula stays crisp.</p>
+    <ol class="steps">
+      <li><b>Figs.</b> Fresh: trim the stems and cut into quarters. Dried: trim the hard stem and cut in half. <span class="check green">Optional for dried figs: cover with boiling water for 10 minutes to plump them, then drain and pat dry.</span></li>
+      <li><b>Nuts or seeds</b> <span class="opt">optional</span>. Toast the walnuts in a dry skillet over medium heat for 4–5 minutes, stirring, until fragrant (seeds take 2–3 minutes). Let them cool and chop roughly.</li>
+      <li><b>Arugula.</b> Wash and dry it well; a salad spinner helps. Sprinkle with a pinch of salt, drizzle with the olive oil, toss gently and keep aside.</li>
+      <li><b>Arrange.</b> Spread the arugula on a platter or four plates. Lift the beets out of the marinade, let them drip and pat them dry, then scatter them over the arugula with the figs.</li>
+      <li><b>Cheese.</b> Crumble the goat cheese and feta over the top, last, so they stay white.</li>
+      <li><b>Finish.</b> Drizzle with balsamic vinegar and a thin thread of honey. Add the walnuts or seeds if you like, and serve right away.</li>
+    </ol>
+  </section>
+
+  <section id="tips" style="padding-top:8px">
+    <h2>Good to know<span class="leaf" aria-hidden="true"></span></h2>
+    <div class="tips">
+      <div class="tip">
+        <span class="ico" aria-hidden="true">🧤</span>
+        <div><b>Beets stain</b><p>Wear gloves to peel and slice them, and use a plastic or dark cutting board. Lemon juice gets the color off your hands.</p></div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">🧀</span>
+        <div><b>Keep the cheese white</b><p>Drain and pat the beets dry, put the cheese on last, and don’t toss the salad once the cheese is on.</p></div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">📅</span>
+        <div><b>Make ahead</b><p>Steam and marinate the beets up to 4 days ahead. Dress the arugula only at the table: it wilts within half an hour.</p></div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">🫙</span>
+        <div><b>Storage</b><p>Marinated beets keep for about a week in a closed jar in the refrigerator. A spoonful of their marinade with olive oil makes a quick dressing.</p></div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">🍯</span>
+        <div><b>Thicker balsamic</b><p>For a glaze, simmer ½ cup balsamic gently for 8–10 minutes until reduced by half. It thickens as it cools.</p></div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">🌰</span>
+        <div><b>Nuts or not</b><p>You can use roasted walnuts or any seeds if you like. But it is good as is.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rules">
+    <span>How to arrange it</span>
+    <p>There are no rules for arranging the salad. You can get creative or not. Taste remains the same.</p>
+  </div>
+
+  <footer>
+    <a class="home" href="/">← Back to klaushofrichter.net</a>
+    <p>Illustrations are watercolor-style artwork, not photos of the actual salad.</p>
+  </footer>
+</div>
+</body>
+</html>

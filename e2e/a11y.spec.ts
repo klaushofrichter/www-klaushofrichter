@@ -55,6 +55,17 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+// The /beet-fig-salad mini-site (sites/beet-fig-salad), audited like the
+// other recipe pages from its first release.
+for (const scheme of ['light', 'dark'] as const) {
+  test(`@live the /beet-fig-salad mini-site meets WCAG 2.2 AA (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.goto('/beet-fig-salad/');
+    await scrollThrough(page);
+    await audit(page);
+  });
+}
+
 test('@live the 404 page meets WCAG 2.2 AA', async ({ page }) => {
   await page.goto('/does-not-exist');
   await audit(page);
