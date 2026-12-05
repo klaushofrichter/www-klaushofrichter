@@ -42,8 +42,9 @@ The version is passed to the image build as `ARG APP_VERSION` and read back by
 `src/version.ts`, which feeds `GET /health` and the `#app-version` label in the
 page header. Local builds and tests see `dev`.
 
-Release notes come from the commits since the previous release, preceded by
-anything under `## [Unreleased]` in `CHANGELOG.md`. The release step runs last
+Release notes start with the commits since the previous release, each with
+its subject and message (`scripts/release-notes.sh`, kube-setup baseline
+requirement 8), followed by anything under `## [Unreleased]` in `CHANGELOG.md`. The release step runs last
 (after the rollout check and the curl smoke test), so a failed deploy produces
 no release, and the checkout uses `fetch-depth: 0` because the notes are
 computed from history and tags.

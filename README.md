@@ -292,9 +292,10 @@ Versions are generated at deploy time, not carried in the sources —
 `vYYYY.MM.DD.N` (the date in Central time, plus a counter over that day's
 existing releases), bakes it into the image as `ARG APP_VERSION`, tags the
 image with it alongside the SHA tag, and — after the rollout and smoke test
-pass — creates a GitHub release. The release notes are whatever is curated
-under `## [Unreleased]` in `CHANGELOG.md`, followed by the commits since the
-previous release. The existing tags are the only state, so nothing needs
+pass — creates a GitHub release. The release notes list the commits since
+the previous release, each with its subject and message
+(`scripts/release-notes.sh`), followed by whatever is curated under
+`## [Unreleased]` in `CHANGELOG.md`. The existing tags are the only state, so nothing needs
 bumping and a failed deploy produces no release.
 
 Each release also carries a **Verified at release** section: what the deploy's
