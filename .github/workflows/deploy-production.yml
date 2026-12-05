@@ -274,28 +274,28 @@ jobs:
             echo "$TAG already released - skipping."
             exit 0
           fi
-          # Notes: whatever was curated under Unreleased, then the commits
-          # since the previous release. Neither needs maintaining for a
-          # release to be readable.
-          : > /tmp/notes.md
+          # Notes (kube-setup baseline requirement 8): first the commits since
+          # the previous release, each with its subject and message
+          # (scripts/release-notes.sh, which also ends with the compare link),
+          # then whatever was curated under Unreleased. Neither needs
+          # maintaining for a release to be readable.
+          # The previous release is the newest one that exists; with none
+          # (or a tag this checkout lacks) the script lists every commit.
+          PREV=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 \
+                   --json tagName -q '.[0].tagName' 2>/dev/null || true)
+          if [ -n "$PREV" ] && ! git rev-parse -q --verify "refs/tags/$PREV" >/dev/null; then
+            echo "::warning::previous release $PREV is not a tag in this checkout; listing all commits"
+            PREV=""
+          fi
+          bash scripts/release-notes.sh "$PREV" "$TAG" > /tmp/notes.md
           awk '
             /^## \[Unreleased\]/ { grab = 1; next }
             grab && /^## / { exit }
             grab { print }
           ' CHANGELOG.md | sed '/^[[:space:]]*$/d' > /tmp/curated.md
           if [ -s /tmp/curated.md ]; then
+            printf '\n## Notes\n\n' >> /tmp/notes.md
             cat /tmp/curated.md >> /tmp/notes.md
-            printf '\n' >> /tmp/notes.md
-          fi
-          PREV=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 \
-                   --json tagName -q '.[0].tagName' 2>/dev/null || true)
-          printf '### Changes\n\n' >> /tmp/notes.md
-          if [ -n "$PREV" ] && git rev-parse "$PREV" >/dev/null 2>&1; then
-            git log --no-merges --pretty='- %s' "${PREV}..HEAD" >> /tmp/notes.md
-            printf '\n**Full diff**: %s/compare/%s...%s\n' \
-              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$PREV" "$TAG" >> /tmp/notes.md
-          else
-            git log --no-merges --pretty='- %s' -20 >> /tmp/notes.md
           fi
           printf '\n### Verified at release\n\n' >> /tmp/notes.md
           printf -- '- Rollout: `ksvc/www-klaushofrichter` reached Ready\n' >> /tmp/notes.md
