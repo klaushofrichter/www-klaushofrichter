@@ -130,6 +130,14 @@ export const links: Link[] = [
     cardColor: CARD_COLORS.slate,
   },
   {
+    id: 'tasker',
+    title: 'Tasker',
+    url: 'https://github.com/klaushofrichter/tasker#tasker',
+    abstract: 'Your Google Tasks, as a real desktop app.',
+    gradient: 'linear-gradient(135deg, #1f1f22, #e8702a)',
+    cardColor: CARD_COLORS.onyx,
+  },
+  {
     id: 'status',
     title: 'Status',
     url: 'https://status.klaushofrichter.net',
