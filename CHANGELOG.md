@@ -9,16 +9,19 @@ releases. Nothing needs bumping and nothing can be forgotten, and the running
 build reports its own version on `/health` and in the page header.
 `package.json` deliberately carries no `version` field.
 
-Each release's notes are assembled from the commits since the previous one,
-preceded by anything curated under Unreleased below. The full history lives on
+Each release's notes start with the commits since the previous one (each
+commit's subject and message), followed by anything curated under Unreleased below.
+The full history lives on
 the [releases page](https://github.com/klaushofrichter/www-klaushofrichter/releases);
 this file is where notes are written *before* a release.
 
-<!-- Anything written under Unreleased is prepended to the next release's
+<!-- Anything written under Unreleased is added to the next release's
      notes. Keep prose out of it unless you mean it to be published. -->
 ## [Unreleased]
 
 - New public card on the home page: Tasker, after the GE150 Pro Editor, linking to the tasker repo on GitHub ("Your Google Tasks, as a real desktop app"), with its logo banner as the picture.
+
+- Release notes now open with "What changed": every commit since the previous release, its subject in bold and its message below (`scripts/release-notes.sh`, from kube-setup's repository baseline, requirement 8). They replace the plain list of commit titles; notes written here follow under "Notes".
 
 - New public mini-site at `/beet-fig-salad`: Red Beet & Fig Salad, Klaus's recipe worked out into amounts and steps (serves 4): beets steamed, peeled and marinated overnight in apple cider vinegar, honey and lemon; arugula with salt and olive oil; goat cheese, feta, fresh or dried figs, balsamic and a little honey, walnuts or seeds optional. A mobile-first page in its own beet-red, fig-purple and arugula-green look, with quick facts, three ingredient lists, the beet steps and the salad steps, tips, and Klaus's closing note ("There are no rules for arranging the salad"). Watercolor-style illustrations (generated with Higgsfield, metadata stripped), all WebP with phone-sized widths and the hero preloaded; self-hosted subset fonts (DM Serif Display, Figtree, about 35 KB). The page weighs about 165 KB with every picture loaded. Lighthouse on a phone profile: 100/100/100/100 locally; axe (WCAG 2.2 AA) passes in both color schemes. Its QR code (`sites/beet-fig-salad/beet-fig-salad-qr.png`, `.svg`) points at `https://klaushofrichter.net/beet-fig-salad`, which forwards to the www address. The live check audits it like the other recipe pages.
 
