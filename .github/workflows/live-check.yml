@@ -93,6 +93,12 @@ jobs:
           LH_OUT: lighthouse-beet-fig-salad
         run: scripts/lighthouse-gate.sh https://www.klaushofrichter.net/beet-fig-salad/
 
+      # The /banana-bread mini-site, gated like the other recipe pages.
+      - name: Lighthouse on the /banana-bread mini-site
+        env:
+          LH_OUT: lighthouse-banana-bread
+        run: scripts/lighthouse-gate.sh https://www.klaushofrichter.net/banana-bread/
+
       - name: Keep the reports when something failed
         if: failure()
         uses: actions/upload-artifact@v7
@@ -105,4 +111,5 @@ jobs:
             lighthouse-chili.report.html
             lighthouse-chocolate-cake.report.html
             lighthouse-beet-fig-salad.report.html
+            lighthouse-banana-bread.report.html
           retention-days: 30
