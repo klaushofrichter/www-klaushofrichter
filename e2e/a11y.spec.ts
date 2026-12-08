@@ -77,6 +77,17 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+// The /recipes hub (sites/recipes), which links to the recipe pages above,
+// audited like them from its first release.
+for (const scheme of ['light', 'dark'] as const) {
+  test(`@live the /recipes hub meets WCAG 2.2 AA (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.goto('/recipes/');
+    await scrollThrough(page);
+    await audit(page);
+  });
+}
+
 test('@live the 404 page meets WCAG 2.2 AA', async ({ page }) => {
   await page.goto('/does-not-exist');
   await audit(page);

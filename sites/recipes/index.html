@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klaus’s Recipes</title>
+<meta name="description" content="Klaus’s recipes in one place: a mild turkey chili, a gluten-free chocolate cherry cake, a red beet and fig salad, and a gluten-free banana bread.">
+<meta name="theme-color" content="#3b2a1c">
+<meta property="og:title" content="Klaus’s Recipes">
+<meta property="og:description" content="Chili, a chocolate cherry cake, a beet and fig salad and a banana bread: Klaus’s recipes, with ingredients and method.">
+<meta property="og:image" content="https://www.klaushofrichter.net/recipes/img/recipes.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="preload" as="image" href="img/recipes-800.webp" imagesrcset="img/recipes-480.webp 480w, img/recipes-800.webp 800w, img/recipes-1200.webp 1200w" imagesizes="(max-width: 600px) 100vw, 600px" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/young-serif.woff2" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted fonts (OFL), subset with harfbuzz (subset-font) to the characters this
+     page uses: Young Serif and Nunito 400-900, the same families as /banana-bread.
+     Adding new text with new characters? Re-subset, or those characters fall back to a
+     system font. */
+  @font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/young-serif.woff2) format("woff2")}
+  @font-face{font-family:"Nunito";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
+  :root{
+    color-scheme: light;
+    /* cream matches the banner's paper (#fdeac4), so the picture sits on it without edges.
+       Warm and neutral on purpose: each recipe brings its own colour as a stripe. */
+    --cream:#fdeac4; --paper:#fff8ea; --ink:#2e2015; --muted:#6a4c33;
+    --bark:#3b2a1c; --rust:#8a3f1c; --line:#ead2a8; --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 "Nunito",system-ui,-apple-system,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--rust)}
+  .wrap{max-width:600px;margin:0 auto;background:var(--cream)}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+    padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));
+    background:rgba(59,42,28,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream)}
+  .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:14px;color:var(--cream);
+    padding:8px 12px;margin:-8px -12px;border-radius:999px}
+  .back:active{background:rgba(255,255,255,.12)}
+  .topbar .tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3c98a}
+
+  /* hero: the title over the banner, which bleeds to the edges on a phone */
+  .hero{text-align:center;padding:26px 16px 0}
+  .eyebrow{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);
+    background:var(--bark);padding:4px 12px;border-radius:99px}
+  h1{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:.3em 0 0;line-height:1;font-size:clamp(46px,15vw,72px);color:var(--bark);letter-spacing:-.01em}
+  .sub{margin:.5em auto 0;max-width:34ch;font-weight:700;font-size:15.5px;color:var(--muted)}
+  .banner{margin:14px 0 0}
+  .banner img{width:100%;height:auto;aspect-ratio:1200/630}
+
+  /* the recipe list: one card per mini-site, the whole card is the link */
+  .list{list-style:none;margin:0;padding:8px 16px 0;display:grid;gap:16px}
+  .list li{display:flex}
+  .card{flex:1;display:flex;flex-direction:column;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(46,32,21,.10)}
+  .card:active{transform:translateY(1px)}
+  .card:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+  .card img{width:100%;height:auto;aspect-ratio:800/420;object-fit:cover}
+  .card .txt{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:12px 16px 14px;border-top:6px solid var(--accent)}
+  .card h2{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;margin:0;color:var(--ink)}
+  .card p{margin:4px 0 8px;font-size:15px;color:var(--muted);line-height:1.4}
+  .card .go{margin-top:auto;font-weight:800;font-size:14px;color:var(--accent-ink)}
+  .card.chili{--accent:#b8321f;--accent-ink:#a02a19}
+  .card.cake{--accent:#a3122a;--accent-ink:#a3122a}
+  .card.salad{--accent:#5e1238;--accent-ink:#5e1238}
+  .card.bread{--accent:#e0a228;--accent-ink:#7a4012}
+
+  footer{padding:30px 16px calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px}
+  footer .home{display:inline-block;margin-bottom:14px;padding:12px 20px;border-radius:99px;background:var(--bark);color:var(--cream);text-decoration:none;font-weight:800;font-size:15px}
+  footer p{margin:4px 0}
+
+  @media (min-width:640px){
+    .wrap{box-shadow:0 0 0 1px var(--line)}
+    body{background:#f2dcb6}
+    .list{grid-template-columns:1fr 1fr}
+    .card h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="back" href="/" aria-label="Back to klaushofrichter.net">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      klaushofrichter.net
+    </a>
+    <span class="tag">Recipes</span>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">From Klaus’s kitchen</div>
+    <h1>Recipes</h1>
+    <p class="sub">Four recipes, each on its own page with the ingredients, the method and a few tips</p>
+  </div>
+  <figure class="banner">
+    <img src="img/recipes-800.webp" srcset="img/recipes-480.webp 480w, img/recipes-800.webp 800w, img/recipes-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 600px"
+      alt="Watercolor of the four dishes on a cream table: a red pot of chili, a chocolate cake topped with cherries, a beet and fig salad, and a sliced banana bread" width="1200" height="630" fetchpriority="high">
+  </figure>
+
+  <ul class="list" aria-label="The recipes">
+    <li><a class="card chili" href="/chili/">
+      <img src="img/chili-480.webp" srcset="img/chili-480.webp 480w, /assets/cards/chili.webp 800w" sizes="(max-width: 640px) calc(100vw - 32px), 284px" width="800" height="420" alt="" loading="lazy">
+      <div class="txt"><h2>Chili con “Carne”</h2><p>A mild, cozy chili made with turkey: ingredients, recipe and toppings.</p><span class="go">Open the recipe →</span></div>
+    </a></li>
+    <li><a class="card cake" href="/chocolate-cake/">
+      <img src="img/chocolate-cake-480.webp" srcset="img/chocolate-cake-480.webp 480w, /assets/cards/chocolate-cake.webp 800w" sizes="(max-width: 640px) calc(100vw - 32px), 284px" width="800" height="420" alt="" loading="lazy">
+      <div class="txt"><h2>Chocolate Cherry Cake</h2><p>A soft, moist, gluten-free chocolate cake with cherries and ganache: ingredients and recipe.</p><span class="go">Open the recipe →</span></div>
+    </a></li>
+    <li><a class="card salad" href="/beet-fig-salad/">
+      <img src="img/beet-fig-salad-480.webp" srcset="img/beet-fig-salad-480.webp 480w, /assets/cards/beet-fig-salad.webp 800w" sizes="(max-width: 640px) calc(100vw - 32px), 284px" width="800" height="420" alt="" loading="lazy">
+      <div class="txt"><h2>Red Beet &amp; Fig Salad</h2><p>Marinated red beets, figs, goat cheese and feta on arugula: ingredients and recipe.</p><span class="go">Open the recipe →</span></div>
+    </a></li>
+    <li><a class="card bread" href="/banana-bread/">
+      <img src="img/banana-bread-480.webp" srcset="img/banana-bread-480.webp 480w, /assets/cards/banana-bread.webp 800w" sizes="(max-width: 640px) calc(100vw - 32px), 284px" width="800" height="420" alt="" loading="lazy">
+      <div class="txt"><h2>Gluten-Free Banana Bread</h2><p>Ripe bananas, date sugar and a gluten-free flour, from the stand mixer: ingredients and recipe.</p><span class="go">Open the recipe →</span></div>
+    </a></li>
+  </ul>
+
+  <footer>
+    <a class="home" href="/">← Back to klaushofrichter.net</a>
+    <p>The banner and the recipe pictures are watercolor-style artwork; the banana bread is Klaus’s own loaf.</p>
+  </footer>
+</div>
+</body>
+</html>
