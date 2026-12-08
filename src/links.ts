@@ -114,6 +114,14 @@ export const links: Link[] = [
     cardColor: CARD_COLORS.ember,
   },
   {
+    id: 'banana-bread',
+    title: 'Gluten-Free Banana Bread',
+    url: 'https://www.klaushofrichter.net/banana-bread/',
+    abstract: 'Ripe bananas, date sugar and a gluten-free flour, from the stand mixer: ingredients and recipe.',
+    gradient: 'linear-gradient(135deg, #e0a228, #5a2f12)',
+    cardColor: CARD_COLORS.ember,
+  },
+  {
     id: 'cams',
     title: 'Cams',
     url: 'https://cams.skylar.technology',
