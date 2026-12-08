@@ -99,6 +99,12 @@ jobs:
           LH_OUT: lighthouse-banana-bread
         run: scripts/lighthouse-gate.sh https://www.klaushofrichter.net/banana-bread/
 
+      # The /recipes hub, gated like the recipe pages it links to.
+      - name: Lighthouse on the /recipes hub
+        env:
+          LH_OUT: lighthouse-recipes
+        run: scripts/lighthouse-gate.sh https://www.klaushofrichter.net/recipes/
+
       - name: Keep the reports when something failed
         if: failure()
         uses: actions/upload-artifact@v7
@@ -112,4 +118,5 @@ jobs:
             lighthouse-chocolate-cake.report.html
             lighthouse-beet-fig-salad.report.html
             lighthouse-banana-bread.report.html
+            lighthouse-recipes.report.html
           retention-days: 30

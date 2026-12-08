@@ -90,6 +90,14 @@ export const links: Link[] = [
     cardColor: CARD_COLORS.ember,
   },
   {
+    id: 'recipes',
+    title: 'Recipes',
+    url: 'https://www.klaushofrichter.net/recipes/',
+    abstract: 'Klaus’s recipes: chili, cakes, a salad and a banana bread.',
+    gradient: 'linear-gradient(135deg, #8a3f1c, #e0a228)',
+    cardColor: CARD_COLORS.ember,
+  },
+  {
     id: 'chili',
     title: 'Chili con “Carne”',
     url: 'https://www.klaushofrichter.net/chili/',

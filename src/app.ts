@@ -31,6 +31,8 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/assets', express.static(path.join(__dirname, '..', 'assets')));
   // Small public mini-sites, one folder each under sites/ (a folder per URL:
   // /chili is sites/chili). /chili redirects to /chili/ so relative links work.
+  // /recipes is the hub that links to every recipe page below.
+  app.use('/recipes', express.static(path.join(__dirname, '..', 'sites', 'recipes')));
   app.use('/chili', express.static(path.join(__dirname, '..', 'sites', 'chili')));
   app.use('/chocolate-cake', express.static(path.join(__dirname, '..', 'sites', 'chocolate-cake')));
   app.use('/beet-fig-salad', express.static(path.join(__dirname, '..', 'sites', 'beet-fig-salad')));

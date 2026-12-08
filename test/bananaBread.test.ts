@@ -39,13 +39,13 @@ describe('the /banana-bread mini-site', () => {
     }
   });
 
-  // Brand names are plain text: no links anywhere but home.
-  it('links nowhere but back home', async () => {
+  // Brand names are plain text: no links anywhere but back to the recipes hub.
+  it('links nowhere but back to the recipes hub', async () => {
     const page = (await request(createApp()).get('/banana-bread/')).text;
     const hrefs = [...page.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
 
     expect(hrefs.sort()).toEqual(
-      ['/', '/', 'card/banana-bread-card-4x6.jpg', 'card/banana-bread-card-4x6.pdf'].sort(),
+      ['/recipes/', '/recipes/', 'card/banana-bread-card-4x6.jpg', 'card/banana-bread-card-4x6.pdf'].sort(),
     );
   });
 
