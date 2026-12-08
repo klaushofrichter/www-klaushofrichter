@@ -32,14 +32,18 @@ describe('the /recipes hub', () => {
     for (const { title } of RECIPES) expect(page, title).toContain(`<h2>${title}</h2>`);
   });
 
-  // Each entry's line is the home-page card's abstract, so the two say the same thing.
-  it('describes each recipe with its home-page card abstract', async () => {
+  // Each entry has its one-line description. (These were the home-page card abstracts
+  // until 2026-12-08, when the individual recipe cards left the home page.)
+  it('describes each recipe in one line', async () => {
     const page = (await request(createApp()).get('/recipes/')).text;
 
-    for (const id of ['chili', 'chocolate-cake', 'beet-fig-salad', 'banana-bread']) {
-      const link = links.find((l) => l.id === id);
-      expect(link, id).toBeDefined();
-      expect(page, id).toContain(`<p>${link!.abstract}</p>`);
+    for (const line of [
+      'A mild, cozy chili made with turkey: ingredients, recipe and toppings.',
+      'A soft, moist, gluten-free chocolate cake with cherries and ganache: ingredients and recipe.',
+      'Marinated red beets, figs, goat cheese and feta on arugula: ingredients and recipe.',
+      'Ripe bananas, date sugar and a gluten-free flour, from the stand mixer: ingredients and recipe.',
+    ]) {
+      expect(page, line).toContain(`<p>${line}</p>`);
     }
   });
 
@@ -130,12 +134,16 @@ describe('the recipe pages', () => {
 });
 
 describe('the Recipes home-page card', () => {
-  it('links the hub and comes right before the individual recipe cards', () => {
+  // Klaus, 2026-12-08: the hub is the home page's only way to the recipes; the
+  // individual recipe cards were removed to reduce clutter.
+  it('links the hub, and the individual recipes have no cards of their own', () => {
     const ids = links.map((l) => l.id);
     const card = links.find((l) => l.id === 'recipes');
 
     expect(card?.url).toBe('https://www.klaushofrichter.net/recipes/');
     expect(card?.requiresAuth).toBeFalsy();
-    expect(ids.indexOf('recipes')).toBe(ids.indexOf('chili') - 1);
+    for (const id of ['chili', 'chocolate-cake', 'beet-fig-salad', 'banana-bread']) {
+      expect(ids, id).not.toContain(id);
+    }
   });
 });
