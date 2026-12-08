@@ -34,6 +34,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/chili', express.static(path.join(__dirname, '..', 'sites', 'chili')));
   app.use('/chocolate-cake', express.static(path.join(__dirname, '..', 'sites', 'chocolate-cake')));
   app.use('/beet-fig-salad', express.static(path.join(__dirname, '..', 'sites', 'beet-fig-salad')));
+  app.use('/banana-bread', express.static(path.join(__dirname, '..', 'sites', 'banana-bread')));
   app.use(publicRouter);
   app.use(createSurveyRouter(surveyDeps));
   app.use(createDashboardRouter(surveyDeps));
