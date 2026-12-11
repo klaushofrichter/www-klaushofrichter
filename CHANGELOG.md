@@ -19,6 +19,8 @@ this file is where notes are written *before* a release.
      notes. Keep prose out of it unless you mean it to be published. -->
 ## [Unreleased]
 
+- New public card on the home page: Smart Box Editor, after the GE150 Pro Editor, linking to https://klaushofrichter.github.io/smartbox-editor/ (an unofficial browser editor for the SONICAKE Smart Box guitar pedal), with a section of the editor's screen as the picture.
+
 - The home page no longer has separate cards for the four recipes (Chili, Chocolate Cherry Cake, Red Beet & Fig Salad, Gluten-Free Banana Bread); the Recipes card leads to all of them. The recipe pages, their addresses and QR codes are unchanged.
 
 - New public mini-site at `/recipes`: a hub that links to the four recipe pages (Chili con “Carne”, Chocolate Cherry Cake, Red Beet & Fig Salad, Gluten-Free Banana Bread), each with its home-page card picture, title and one-line description. The recipe pages stay where they are (same addresses, QR codes and printable cards). A mobile-first page in a warm, neutral cream and bark-brown look, so each recipe's own colour shows as a stripe on its card, with a watercolor banner of the four dishes together (generated with Higgsfield, metadata stripped; WebP at 480/800/1200 px, preloaded) that is also its share picture (1200 × 630 JPEG). Self-hosted subset fonts (Young Serif and Nunito, like `/banana-bread`, about 38 KB). Its back links go to klaushofrichter.net. Its QR code (`sites/recipes/recipes-qr.png`, `.svg`) points at `https://klaushofrichter.net/recipes`, which forwards to the www address. The live check audits it (axe in both color schemes, Lighthouse) like the recipe pages.
