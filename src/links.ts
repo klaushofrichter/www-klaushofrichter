@@ -114,6 +114,14 @@ export const links: Link[] = [
     cardColor: CARD_COLORS.slate,
   },
   {
+    id: 'smartbox-editor',
+    title: 'Smart Box Editor',
+    url: 'https://klaushofrichter.github.io/smartbox-editor/',
+    abstract: 'A browser editor for the SONICAKE Smart Box guitar pedal: presets, effects, signal chain, backups. Unofficial.',
+    gradient: 'linear-gradient(135deg, #2b2d31, #a3cc1a)',
+    cardColor: CARD_COLORS.slate,
+  },
+  {
     id: 'tasker',
     title: 'Tasker',
     url: 'https://github.com/klaushofrichter/tasker#tasker',
