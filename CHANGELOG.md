@@ -19,6 +19,8 @@ this file is where notes are written *before* a release.
      notes. Keep prose out of it unless you mean it to be published. -->
 ## [Unreleased]
 
+- Tests: the live check's full visit waits until every card picture has loaded before going to the next page. In Firefox, pictures still loading when the test moved on were reported as "Image corrupt or truncated", which failed the live check after the Smart Box Editor card was added (the pictures themselves were intact).
+
 - New public card on the home page: Smart Box Editor, after the GE150 Pro Editor, linking to https://klaushofrichter.github.io/smartbox-editor/ (an unofficial browser editor for the SONICAKE Smart Box guitar pedal), with a section of the editor's screen as the picture.
 
 - The home page no longer has separate cards for the four recipes (Chili, Chocolate Cherry Cake, Red Beet & Fig Salad, Gluten-Free Banana Bread); the Recipes card leads to all of them. The recipe pages, their addresses and QR codes are unchanged.

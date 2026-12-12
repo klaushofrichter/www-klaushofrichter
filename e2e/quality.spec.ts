@@ -88,6 +88,10 @@ test('@live no console errors or CSP violations through a full visit', async ({ 
   for (const path of ['/', '/?auth_error=1', '/public']) {
     await page.goto(path);
     await scrollThrough(page);
+    // Let every lazily loaded card picture finish before leaving the page. Firefox logs a
+    // picture whose download is cut off by the next navigation as "Image corrupt or
+    // truncated", which is the test's doing, not the site's (live check, 2026-12-11).
+    await expectAllPicturesLoaded(page);
   }
   expect(problems).toEqual([]);
 });
