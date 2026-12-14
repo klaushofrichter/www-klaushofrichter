@@ -19,6 +19,8 @@ this file is where notes are written *before* a release.
      notes. Keep prose out of it unless you mean it to be published. -->
 ## [Unreleased]
 
+- The Headlamp and Home Assistant cards show each product's logo instead of a dark screenshot of its dashboard: Headlamp's black logo on white, Home Assistant's white logo on its blue. Cropped from logos Klaus provided and centred so the whole logo shows in the card's picture strip at any width (800 × 420 WebP, 3 KB and 8 KB).
+
 - Tests: the live check's full visit waits until every card picture has loaded before going to the next page. In Firefox, pictures still loading when the test moved on were reported as "Image corrupt or truncated", which failed the live check after the Smart Box Editor card was added (the pictures themselves were intact).
 
 - New public card on the home page: Smart Box Editor, after the GE150 Pro Editor, linking to https://klaushofrichter.github.io/smartbox-editor/ (an unofficial browser editor for the SONICAKE Smart Box guitar pedal), with a section of the editor's screen as the picture.
