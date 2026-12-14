@@ -19,6 +19,8 @@ this file is where notes are written *before* a release.
      notes. Keep prose out of it unless you mean it to be published. -->
 ## [Unreleased]
 
+- The Instagram, Medium, LinkedIn and GitHub cards show each service's logo, centred on its own light background, like the Headlamp and Home Assistant cards. Cropped from logos Klaus provided (800 × 420 WebP); the small Instagram and LinkedIn originals were enlarged as clean shapes, so their edges stay sharp.
+
 - The Headlamp and Home Assistant cards show each product's logo instead of a dark screenshot of its dashboard: Headlamp's black logo on white, Home Assistant's white logo on its blue. Cropped from logos Klaus provided and centred so the whole logo shows in the card's picture strip at any width (800 × 420 WebP, 3 KB and 8 KB).
 
 - Tests: the live check's full visit waits until every card picture has loaded before going to the next page. In Firefox, pictures still loading when the test moved on were reported as "Image corrupt or truncated", which failed the live check after the Smart Box Editor card was added (the pictures themselves were intact).
