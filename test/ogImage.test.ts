@@ -39,6 +39,19 @@ describe('fetchOgImage', () => {
     expect(result).toBe('https://example.com/hero.jpg');
   });
 
+  // parse5 below 8.1.1 threw a RangeError on two consecutive low surrogates (GHSA-wp8c-jm64-5g84).
+  it('reads the og:image of a page with broken surrogate pairs', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => '<meta property="og:image" content="https://example.com/x.png"><p>\uDC00\uDC00</p>',
+      })
+    );
+
+    expect(await fetchOgImage('https://example.com')).toBe('https://example.com/x.png');
+  });
+
   it('returns null when there is no og:image tag', async () => {
     vi.stubGlobal(
       'fetch',
