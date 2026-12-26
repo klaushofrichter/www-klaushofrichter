@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "GHSA-42h4-gpjh-8xhf",
+    "package": "domutils",
+    "reason": "Slow removeSubsets() on deeply nested or wide documents. It comes in through cheerio 1.2.0 (the newest), which needs domutils 3; the fix is only in 4.1.0, and overriding to it breaks cheerio's selectors (tried 2026-12-25, 4 tests fail). This is a runtime dependency: cheerio reads only the pages our own cards link to and the UPnP descriptions of devices on the home LAN. At worst a crafted page makes the site slow. Klaus, 2026-12-25.",
+    "until": "2027-01-25"
+  },
+  {
+    "id": "GHSA-67qx-9g9r-35qr",
+    "package": "domutils",
+    "reason": "getFeed() multiplies media objects of nested feed items. It comes in through cheerio 1.2.0 (the newest), which needs domutils 3; the fix is only in 4.1.0, and overriding to it breaks cheerio's selectors (tried 2026-12-25, 4 tests fail). This is a runtime dependency, but nothing here calls getFeed(). Klaus, 2026-12-25.",
+    "until": "2027-01-25"
+  }
+]
