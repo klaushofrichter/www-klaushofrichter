@@ -19,6 +19,8 @@ this file is where notes are written *before* a release.
      notes. Keep prose out of it unless you mean it to be published. -->
 ## [Unreleased]
 
+- Dependency check: two `domutils` advisories (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr) are let through until 2027-01-25, because `cheerio` does not work with the fixed version yet. After that date they block again.
+
 - The Raspberry Pi Connect and AWS Console cards show each product's logo, centred on a plain background, like the other logo cards. Cropped from pictures Klaus provided (800 × 420 WebP), sized so the whole logo shows in the card's picture strip at any width.
 
 - Security: `parse5`, which reads the pages the card pictures come from, is 8.1.1 (GHSA-wp8c-jm64-5g84: a page with broken characters made it throw). The site already caught that error. `cheerio` still asks for version 7, so `package.json` overrides it until `cheerio` is updated.
