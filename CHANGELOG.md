@@ -19,6 +19,8 @@ this file is where notes are written *before* a release.
      notes. Keep prose out of it unless you mean it to be published. -->
 ## [Unreleased]
 
+- The Raspberry Pi Connect and AWS Console cards show each product's logo, centred on a plain background, like the other logo cards. Cropped from pictures Klaus provided (800 × 420 WebP), sized so the whole logo shows in the card's picture strip at any width.
+
 - Security: `parse5`, which reads the pages the card pictures come from, is 8.1.1 (GHSA-wp8c-jm64-5g84: a page with broken characters made it throw). The site already caught that error. `cheerio` still asks for version 7, so `package.json` overrides it until `cheerio` is updated.
 
 - The Instagram, Medium, LinkedIn and GitHub cards show each service's logo, centred on its own light background, like the Headlamp and Home Assistant cards. Cropped from logos Klaus provided (800 × 420 WebP); the small Instagram and LinkedIn originals were enlarged as clean shapes, so their edges stay sharp.
